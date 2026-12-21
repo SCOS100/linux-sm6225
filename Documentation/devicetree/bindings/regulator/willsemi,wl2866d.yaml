@@ -1,0 +1,111 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/regulator/willsemi,wl2866d.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Will Semiconductor WL2866D Camera PMIC Regulator
+
+maintainers:
+  - Oscar Allegro <hsc100zz@gmail.com>
+
+description: |
+  The WL2866D is a 4-channel LDO PMIC for camera applications with:
+  - 2 digital core LDOs (DVDD1, DVDD2): 0.6V-1.8V, 6mV steps, 820mA
+  - 2 analog LDOs (AVDD1, AVDD2): 1.2V-4.3V, 12.5mV steps, 300mA
+  - I2C interface (address 0x28)
+  - Hardware EN pin control
+
+properties:
+  compatible:
+    enum:
+      - willsemi,wl2866d
+      - ovti,wl2866d
+
+  reg:
+    maxItems: 1
+
+  enable-gpios:
+    maxItems: 1
+    description: GPIO for enable control.
+
+  regulators:
+    type: object
+    $ref: /schemas/regulator/regulator.yaml#
+    unevaluatedProperties: false
+
+    patternProperties:
+      "^dvdd[1-2]$":
+        type: object
+        $ref: regulator.yaml#
+        unevaluatedProperties: false
+        properties:
+          regulator-name: true
+          regulator-min-microamp: false
+          regulator-max-microamp: false
+          regulator-min-microvolt:
+            minimum: 600000
+            maximum: 1800000
+          regulator-max-microvolt:
+            minimum: 600000
+            maximum: 1800000
+
+      "^avdd[1-2]$":
+        type: object
+        $ref: regulator.yaml#
+        unevaluatedProperties: false
+        properties:
+          regulator-name: true
+          regulator-min-microamp: false
+          regulator-max-microamp: false
+          regulator-min-microvolt:
+            minimum: 1200000
+            maximum: 4300000
+          regulator-max-microvolt:
+            minimum: 1200000
+            maximum: 4300000
+
+required:
+  - compatible
+  - reg
+  - regulators
+
+unevaluatedProperties: false
+
+examples:
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c {
+      #address-cells = <1>;
+      #size-cells = <0>;
+
+      pmic@28 {
+        compatible = "willsemi,wl2866d";
+        reg = <0x28>;
+        enable-gpios = <&gpio 26 GPIO_ACTIVE_HIGH>;
+
+        regulators {
+          dvdd1 {
+            regulator-name = "wl2866d_dvdd1";
+            regulator-min-microvolt = <1200000>;
+            regulator-max-microvolt = <1200000>;
+          };
+          dvdd2 {
+            regulator-name = "wl2866d_dvdd2";
+            regulator-min-microvolt = <1050000>;
+            regulator-max-microvolt = <1050000>;
+          };
+          avdd1 {
+            regulator-name = "wl2866d_avdd1";
+            regulator-min-microvolt = <2800000>;
+            regulator-max-microvolt = <2800000>;
+          };
+          avdd2 {
+            regulator-name = "wl2866d_avdd2";
+            regulator-min-microvolt = <2800000>;
+            regulator-max-microvolt = <2800000>;
+          };
+        };
+      };
+    };
