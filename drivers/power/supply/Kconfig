@@ -1203,6 +1203,13 @@ config MACSMC_POWER
 
 	  Say Y or M here if you have an Apple Silicon based Mac.
 
+config FUEL_GAUGE_SM5602
+	tristate "Silicon Mitus SM5602 fuel gauge"
+	depends on I2C
+	help
+	  Say Y here to enable the driver for the SM5602 fuel gauge, which
+	  reports battery state of charge to the power supply core.
+
 config CHARGER_SC8551
 	tristate "Southchip SC8551 switched-capacitor charger"
 	depends on I2C
