@@ -1820,7 +1820,14 @@ static int __maybe_unused swrm_runtime_resume(struct device *dev)
 		qcom_swrm_get_device_status(ctrl);
 		sdw_handle_slave_status(&ctrl->bus, ctrl->status);
 	} else {
-		reset_control_reset(ctrl->audio_cgcr);
+		/*
+		 * The audio_cgcr reset above clears the manager programming
+		 * done at probe time (COMP enable, enumerator and frame
+		 * configuration), so redo the full initialization. Without
+		 * this the link never restarts after a clock-stop
+		 * suspend/resume cycle ("link failed to connect").
+		 */
+		qcom_swrm_init(ctrl);
 
 		if (ctrl->version == SWRM_VERSION_1_7_0) {
 			ctrl->reg_write(ctrl, SWRM_LINK_MANAGER_EE, ctrl->ee);
