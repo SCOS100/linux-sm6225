@@ -1203,4 +1203,14 @@ config MACSMC_POWER
 
 	  Say Y or M here if you have an Apple Silicon based Mac.
 
+config CHARGER_SC8551
+	tristate "Southchip SC8551 switched-capacitor charger"
+	depends on I2C
+	help
+	  Say Y here to enable the driver for the Southchip SC8551
+	  switched-capacitor divider charger, used on Xiaomi SM6225 boards
+	  for high-power direct charging alongside the main buck charger.
+
+
+
 endif # POWER_SUPPLY
