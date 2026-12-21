@@ -667,6 +667,12 @@ config SND_SOC_AW8738
 	  SND_SOC_SIMPLE_AMPLIFIER, but additionally allows setting the
 	  operation mode using the Awinic-specific one-wire pulse control.
 
+config SND_SOC_AW87559
+	tristate "Awinic AW87559 speaker amplifier"
+	depends on I2C
+	help
+	  Enable support for the Awinic AW87559 Smart K speaker amplifier.
+
 config SND_SOC_AW88395_LIB
 	select CRC8
 	tristate
