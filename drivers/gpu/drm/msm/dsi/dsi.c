@@ -176,10 +176,11 @@ static int dsi_dev_probe(struct platform_device *pdev)
 	msm_dsi = dsi_init(pdev);
 	if (IS_ERR(msm_dsi)) {
 		/* Don't fail the bind if the dsi port is not connected */
-		if (PTR_ERR(msm_dsi) == -ENODEV)
+		if (PTR_ERR(msm_dsi) == -ENODEV) {
 			return 0;
-		else
+		} else {
 			return PTR_ERR(msm_dsi);
+		}
 	}
 
 	return 0;
