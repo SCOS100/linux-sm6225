@@ -21,10 +21,12 @@ jobs:
       run: make -j24 ARCH=arm64 sm6225_defconfig
     - name: Build deb packages
       run: make -j24 ARCH=arm64 deb-pkg
+    - name: Get parent directory path
+      run: echo "PARENT_DIR=$(realpath ..)" >> "$GITHUB_ENV"
     - name: Upload a Build Artifact
       uses: actions/upload-artifact@v7.0.2
       with:
         name: deb-build
-        path: ../*.*
+        path: ${{ env.PARENT_DIR }}/*.*
         if-no-files-found: error
         retention-days: 90
