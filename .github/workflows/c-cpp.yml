@@ -13,6 +13,10 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: Install required build packages
+      run: |
+        sudo apt-get update
+        sudo apt-get install build-essential debhelper-compat libdw-dev libelf-dev
     - name: Generate make config
       run: make -j24 ARCH=arm64 sm6225_defconfig
     - name: Build deb packages
