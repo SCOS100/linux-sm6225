@@ -1,0 +1,26 @@
+name: C/C++ CI
+
+on:
+  push:
+    branches: [ "v7.4-sm6225" ]
+  pull_request:
+    branches: [ "v7.4-sm6225" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-26.04-arm
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Generate make config
+      run: make -j24 ARCH=arm64 sm6225_defconfig
+    - name: Build deb packages
+      run: make -j24 ARCH=arm64 deb-pkg
+    - name: Upload a Build Artifact
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: deb-build
+        path: ../*.*
+        if-no-files-found: error
+        retention-days: 90
